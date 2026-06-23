@@ -136,26 +136,33 @@
             <i class="fa-solid fa-phone"></i>
             <div>
               <h4>Telepon</h4>
-              <p>0812-3456-7890</p>
+              <p>082116674771</p>
             </div>
           </div>
         </div>
 
-        <form>
+        <form id="contactForm">
           <div class="input-group">
-            <label>Nama</label>
-            <input type="text" placeholder="Masukkan nama" />
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" placeholder="Masukkan nama" required />
           </div>
 
           <div class="input-group">
-            <label>Email</label>
-            <input type="email" placeholder="Masukkan email" />
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Masukkan email"
+              required
+            />
           </div>
 
           <div class="input-group">
-            <label>Pesan</label>
+            <label for="pesan">Pesan</label>
             <textarea
-              placeholder="Ceritakan kebutuhan project Anda..."
+              id="pesan"
+              placeholder="Ceritakan kebutuhan project Anda."
+              required
             ></textarea>
           </div>
 
@@ -312,6 +319,8 @@
       document.querySelectorAll(".faq-item").forEach((item) => {
         const question = item.querySelector(".faq-question");
 
+        if (!question) return;
+
         question.addEventListener("click", () => {
           const isOpen = item.classList.contains("open");
 
@@ -342,6 +351,42 @@
         setTimeout(() => {
           window.location.href = href;
         }, 280);
+      });
+
+      // ==============================
+      // CONTACT FORM -> WHATSAPP
+      // ==============================
+
+      const contactForm = document.getElementById("contactForm");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
+        const pesan = document.getElementById("pesan").value;
+
+        const nomorWA = "6282116674771"; // Ganti dengan nomor WA kamu
+
+        const text = `Halo SempruL 👋
+
+Saya ingin berkonsultasi mengenai jasa pembuatan website.
+
+━━━━━━━━━━━━━━━━━━━━
+
+👤 Nama : ${nama}
+📧 Email : ${email}
+
+📝 Pesan :
+${pesan}
+
+━━━━━━━━━━━━━━━━━━━━
+
+Terima kasih.`;
+
+        window.location.href = `https://wa.me/${nomorWA}?text=${encodeURIComponent(text)}`;
+
+        contactForm.reset();
       });
     </script>
   </body>
